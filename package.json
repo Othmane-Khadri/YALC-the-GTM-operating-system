@@ -1,10 +1,10 @@
 {
   "name": "yalc-gtm-os",
-  "version": "0.13.4",
+  "version": "0.13.6",
   "private": false,
   "type": "module",
   "license": "MIT",
-  "description": "YALC 1.0, the open-source Clay alternative. CLI-first GTM engine for lead finding, enrichment, qualification and campaign orchestration. Yalc 2.0 runs pre configured GTM agents on your existing stack: yalc.ai",
+  "description": "YALC 1.0, the original open-source GTM CLI (MIT). Not today's Yalc: Yalc is now a growth agent that lives in your Claude, see https://www.yalc.ai",
   "repository": {
     "type": "git",
     "url": "https://github.com/Othmane-Khadri/YALC-the-GTM-operating-system.git"
