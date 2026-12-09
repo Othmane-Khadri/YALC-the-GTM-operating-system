@@ -88,6 +88,26 @@ Web scraping and search. Converts any URL to clean markdown. Used during onboard
 
 **Verify:** `yalc-gtm doctor` scrapes example.com to test connectivity.
 
+### Keenable
+
+Web search and page reading for the `news-feed` and `web-fetch` capabilities. Opt-in and last in line: it sits **after Firecrawl** in each capability's default priority, so a configured Firecrawl keeps winning and Keenable only runs when Firecrawl is not available (or when you put `keenable` first in `~/.gtm-os/config.yaml`).
+
+| | |
+|---|---|
+| **Env var** | `KEENABLE_API_KEY` (optional) |
+| **Get it** | https://app.keenable.ai/console/api-keys |
+| **Free tier** | 100,000 requests a month per organization with a key |
+| **Pricing** | $4 per 1,000 requests after that (https://docs.keenable.ai/pricing) |
+| **Keyless** | Off by default. Set `KEENABLE_KEYLESS=1` to opt in to Keenable's keyless endpoints (limited per IP address) |
+
+**What it unlocks:**
+- `news-feed` — recent items for a company or query (the `detect-news` skill)
+- `web-fetch` — read one URL as markdown, or run a search query (the `research-company` skill)
+
+**Privacy:** Keenable logs search queries, fetched URLs and results on its default data policy, keyed or keyless (only Enterprise zero-data-retention differs): https://docs.keenable.ai/data-privacy. Keep secrets and personal data out of queries.
+
+**How a page failure is handled:** a page Keenable cannot read still returns HTTP 200 with a per-page `error`; the adapter reports it as a provider error instead of returning empty markdown.
+
 ### Notion
 
 CRM sync — track campaigns, leads, and results in Notion databases. Bidirectional sync between GTM-OS's SQLite and your Notion workspace.

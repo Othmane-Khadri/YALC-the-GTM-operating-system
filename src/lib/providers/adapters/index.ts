@@ -216,7 +216,7 @@ export const NEWS_FEED_CAPABILITY = {
     },
     required: ['items'],
   },
-  defaultPriority: ['firecrawl'],
+  defaultPriority: ['firecrawl', 'keenable'],
 } as const
 
 export const WEB_FETCH_CAPABILITY = {
@@ -236,7 +236,7 @@ export const WEB_FETCH_CAPABILITY = {
     type: 'object',
     description: 'Either { url, markdown } (URL mode) or { query, results } (search mode).',
   },
-  defaultPriority: ['firecrawl'],
+  defaultPriority: ['firecrawl', 'keenable'],
 } as const
 
 export const INBOX_REPLIES_FETCH_CAPABILITY = {
@@ -604,6 +604,8 @@ export async function registerBuiltinCapabilities(registry: CapabilityRegistry):
   const { personJobChangeSignalCrustdataAdapter } = await import('./person-job-change-signal-crustdata.js')
   const { newsFeedFirecrawlAdapter } = await import('./news-feed-firecrawl.js')
   const { webFetchFirecrawlAdapter } = await import('./web-fetch-firecrawl.js')
+  const { newsFeedKeenableAdapter } = await import('./news-feed-keenable.js')
+  const { webFetchKeenableAdapter } = await import('./web-fetch-keenable.js')
   const { inboxRepliesFetchInstantlyAdapter } = await import('./inbox-replies-fetch-instantly.js')
   const { linkedinUserPostsFetchUnipileAdapter } = await import('./linkedin-user-posts-fetch-unipile.js')
   const { linkedinContentFetchUnipileAdapter } = await import('./linkedin-content-fetch-unipile.js')
@@ -628,6 +630,8 @@ export async function registerBuiltinCapabilities(registry: CapabilityRegistry):
   registry.register(personJobChangeSignalCrustdataAdapter)
   registry.register(newsFeedFirecrawlAdapter)
   registry.register(webFetchFirecrawlAdapter)
+  registry.register(newsFeedKeenableAdapter)
+  registry.register(webFetchKeenableAdapter)
   registry.register(inboxRepliesFetchInstantlyAdapter)
   registry.register(linkedinUserPostsFetchUnipileAdapter)
   registry.register(linkedinContentFetchUnipileAdapter)
