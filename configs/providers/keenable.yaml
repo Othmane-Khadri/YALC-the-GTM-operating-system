@@ -1,0 +1,28 @@
+id: keenable
+display_name: "Keenable"
+homepage: https://keenable.ai
+docs_url: https://docs.keenable.ai
+key_acquisition_url: https://app.keenable.ai/console/api-keys
+integration_kind: rest
+mcp_template: null
+env_vars:
+  - name: KEENABLE_API_KEY
+    description: "Optional. Get from the Keenable console. Without it the adapters stay off unless you opt in to keyless use with KEENABLE_KEYLESS=1."
+    example: "keen_xxxxxxxx"
+    required: false
+capabilities_supported:
+  - id: news-feed
+    adapter_module: src/lib/providers/adapters/news-feed-keenable.ts
+  - id: web-fetch
+    adapter_module: src/lib/providers/adapters/web-fetch-keenable.ts
+install_steps:
+  - "Create an API key at $key_acquisition_url (optional: 100,000 free requests a month per organization, then $4 per 1,000; see https://docs.keenable.ai/pricing)."
+  - "Run: yalc-gtm connect-provider $id"
+  - "When prompted, paste your key. (Use the form at http://localhost:3847/keys/connect once UI ships in 0.9.0.)"
+  - "Keenable sits after Firecrawl in the default priority for news-feed and web-fetch, so it only runs when Firecrawl is not available (or when you put it first in ~/.gtm-os/config.yaml)."
+  - "Keenable logs search queries, fetched URLs and results on its default data policy, keyed or keyless (https://docs.keenable.ai/data-privacy). Keyless use is off unless you set KEENABLE_KEYLESS=1."
+test_query:
+  capability: web-fetch
+  input:
+    query: "yalc gtm"
+    limit: 1
